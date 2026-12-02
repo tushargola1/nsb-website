@@ -174,8 +174,11 @@ const page = () => {
                       3. Selection Process
                     </h6>
                       <p className="rs-scholarships-description mb-0 ">
-                 <a href="/assets/flyer/emflyer.pdf" target="_blank" className="fw-bold text-danger"> Click here</a> to view the PGDM Energy Management FLyer.
+                 <a href="/assets/images/admission/1.jpeg" target="_blank" className="fw-bold text-danger"> Click here</a> to view the PGDM Energy Management FLyer.
                     </p>
+                      {/* <p className="rs-scholarships-description mb-0 ">
+                 <a href="/assets/flyer/emflyer.pdf" target="_blank" className="fw-bold text-danger"> Click here</a> to view the PGDM Energy Management FLyer.
+                    </p> */}
 
                   
                   </div>
@@ -298,13 +301,13 @@ const page = () => {
                             Last Date to Apply for Registration and Application
                             form
                           </td>
-                          <td>Admission Closed</td>
+                          <td>Admission Open</td>
                         </tr>
                         <tr>
                           <td>
                             Commencement of Programme – PGDM (Energy Management)
                           </td>
-                          <td>Admission Closed</td>
+                          <td>To Be Announced</td>
                         </tr>
                       </tbody>
                     </table>

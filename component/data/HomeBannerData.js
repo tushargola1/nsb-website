@@ -25,12 +25,46 @@ export const HomeBannerData = [
     description: "",
   },
   {
+    id: 21,
+    src: "/assets/images/homebanner/14.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 1-3 Dec. 2026",
+    description:
+      "Description:  NSB Conducted a Capacity Building Programme during 1-3 Dec. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+
+  {
+    id: 22,
+    src: "/assets/images/homebanner/15.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 25-27 Nov. 2026",
+    description:
+      "NSB Conducted a Capacity Building Programme during 25-27 Nov. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+  {
+    id: 23,
+    src: "/assets/images/homebanner/16.png",
+    title:
+      "International Capacity Building Programme on “Electric Vehicles (EV), Batteries and Charging Station",
+    description:
+      "NSB Conducted an ITEC Capacity Building Programme during 16-20 Nov. 2026 on “Electric Vehicles (EV), Batteries and Charging Station” for 27 executives from 04 ITEC partner nations.",
+  },
+  {
+    id: 24,
+    src: "/assets/images/homebanner/17.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 2-4 Nov. 2026",
+    description:
+      "NSB Conducted a Capacity Building Programme during 2-4 Nov. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+
+  {
     id: 20,
     src: "/assets/images/homebanner/13.jpg",
     title: "",
     description: "",
   },
-{
+  {
     id: 19,
     src: "/assets/images/homebanner/12.jpg",
     title: "",
@@ -42,8 +76,7 @@ export const HomeBannerData = [
     title: "",
     description: "",
   },
-  
-  
+
   {
     id: 17,
     src: "/assets/images/homebanner/10.jpg",
@@ -94,8 +127,7 @@ export const HomeBannerData = [
   {
     id: 8,
     src: "/assets/images/gallery/MDP1.webp",
-    title:
-      "Renewable Energy & Management Systems for Armed Forces Personnel",
+    title: "Renewable Energy & Management Systems for Armed Forces Personnel",
     description: "",
   },
   {

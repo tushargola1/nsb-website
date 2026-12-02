@@ -94,6 +94,39 @@ export const galleryData = {
   ],
   "MDP Programs": [
     {
+ 
+    src: "/assets/images/homebanner/14.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 1-3 Dec. 2026",
+    description:
+      "Description:  NSB Conducted a Capacity Building Programme during 1-3 Dec. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+
+  {
+   
+    src: "/assets/images/homebanner/15.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 25-27 Nov. 2026",
+    description:
+      "NSB Conducted a Capacity Building Programme during 25-27 Nov. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+  {
+  
+    src: "/assets/images/homebanner/16.png",
+    title:
+      "International Capacity Building Programme on “Electric Vehicles (EV), Batteries and Charging Station",
+    description:
+      "NSB Conducted an ITEC Capacity Building Programme during 16-20 Nov. 2026 on “Electric Vehicles (EV), Batteries and Charging Station” for 27 executives from 04 ITEC partner nations.",
+  },
+  {
+
+    src: "/assets/images/homebanner/17.png",
+    title:
+      "NSB Conducted a Capacity Building Programme for DISCOMs officials during 2-4 Nov. 2026",
+    description:
+      "NSB Conducted a Capacity Building Programme during 2-4 Nov. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+  },
+    {
       src: "/assets/images/homebanner/13.jpg",
       description:
         "NSB conducted a Capacity Building Programme during 26-31 Oct. 2026 on “Enhancing Managerial Competence (EMC)” for the Senior Executives of GUVNL & Subsidiary Companies.",
