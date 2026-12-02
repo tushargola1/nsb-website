@@ -262,7 +262,7 @@ const facultyData = [
   {
     slug: "alka-rai",
     name: "Dr. Alka Rai",
-    designation: "Assistant Professor",
+    designation: "Assistant Professor & Chairperson, Admissions",
     category: "NSB Faculty",
     image: "../assets/images/faculty/faculty-details/NSB Faculty/alka-rai.png",
 
@@ -372,7 +372,7 @@ const facultyData = [
   {
     slug: "Brijesh_Bhatt",
     name: "Dr. Brijesh Bhatt",
-    designation: "Assistant Professor",
+    designation: "Assistant Professor & Chairperson, Executive Education (MDP & Projects)",
     category: "NSB Faculty",
     image:
       "../assets/images/faculty/faculty-details/NSB Faculty/Brijesh Bhatt.png",
@@ -447,7 +447,7 @@ const facultyData = [
   {
     slug: "Sandeep_Kumar",
     name: "Dr. Sandeep Kumar",
-    designation: "Assistant Professor",
+    designation: "Assistant Professor & Programme Chair, PGDM (E) Batch 10",
     category: "NSB Faculty",
     image:
       "../assets/images/faculty/faculty-details/NSB Faculty/Sandeep Kumar.png",
@@ -604,7 +604,7 @@ const facultyData = [
   {
     slug: "Shiv_Ratan_Agrawal",
     name: "Dr. Shiv Ratan Agrawal",
-    designation: "Associate Professor",
+    designation: "Associate Professor & Co-chair, Admissions",
     category: "NSB Faculty",
     image:
       "../assets/images/faculty/faculty-details/NSB Faculty/Shiv Ratan Agrawal.png",
@@ -713,7 +713,7 @@ const facultyData = [
   {
     slug: "Prashant_Jha",
     name: "Dr. Prashant Jha",
-    designation: "Assistant Professor",
+    designation: "Assistant Professor & Chairperson, IT and Social Media",
     category: "NSB Faculty",
     image:
       "../assets/images/faculty/faculty-details/NSB Faculty/Prashant Jha.jpg",

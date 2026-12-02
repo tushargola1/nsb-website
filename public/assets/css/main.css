@@ -23225,3 +23225,6 @@ p  {
     row-gap: 20px;
   }
 }
+.blue-color-text{
+  color: var(--rs-theme-blue) !important;
+}

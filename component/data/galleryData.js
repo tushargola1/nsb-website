@@ -99,7 +99,7 @@ export const galleryData = {
     title:
       "NSB Conducted a Capacity Building Programme for DISCOMs officials during 1-3 Dec. 2026",
     description:
-      "Description:  NSB Conducted a Capacity Building Programme during 1-3 Dec. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
+      "NSB Conducted a Capacity Building Programme during 1-3 Dec. 2026 on “Policy and Regulatory Aspects of Electricity Distribution” for executives of DISCOMs under RDSS scheme of MoP, GoI.",
   },
 
   {

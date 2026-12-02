@@ -8,111 +8,199 @@ import "./HomePopup.css";
 const popupImages = [
   {
     id: 1,
-    image: "/assets/images/modal/modal.webp",
-    title: "NSB Announcement",
+    image: "/assets/images/admission/1.jpeg",
+    title: "Admission Open for PGDM – Energy Management",
   },
 ];
 
 export default function HomePopup() {
   const pathname = usePathname();
 
+  const [showPopup, setShowPopup] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Wait for the page and preloader to finish
   useEffect(() => {
-    if (pathname !== "/") return;
-
-    // Check if popup has already been shown
-    const popupShown = localStorage.getItem("homePopupShown");
-
-    if (popupShown === "true") {
+    if (pathname !== "/") {
+      setShowPopup(false);
       return;
     }
 
-    const timer = setTimeout(() => {
-      const modalElement = document.getElementById("homePopupModal");
+    if (localStorage.getItem("homePopupShown") === "true") {
+      return;
+    }
 
-      if (modalElement && window.bootstrap) {
-        const modal = new window.bootstrap.Modal(modalElement, {
-          backdrop: true,
-          keyboard: true,
-        });
+    let cancelled = false;
+    let checkInterval;
+    let displayTimer;
 
-        modal.show();
+    const preloaderSelectors = [".preloader", "#preloader", ".rs-preloader"];
 
-        // Mark popup as shown
-        localStorage.setItem("homePopupShown", "true");
-      }
-    }, 500);
+    const isPreloaderVisible = () => {
+      const preloader = document.querySelector(preloaderSelectors.join(","));
 
-    return () => clearTimeout(timer);
+      if (!preloader) return false;
+
+      const styles = window.getComputedStyle(preloader);
+
+      return (
+        styles.display !== "none" &&
+        styles.visibility !== "hidden" &&
+        Number(styles.opacity) > 0 &&
+        preloader.getBoundingClientRect().height > 0
+      );
+    };
+
+    const startPopupCheck = () => {
+      checkInterval = setInterval(() => {
+        if (!isPreloaderVisible()) {
+          clearInterval(checkInterval);
+
+          // Small delay after preloader disappears
+          displayTimer = setTimeout(() => {
+            if (!cancelled) {
+              setShowPopup(true);
+            }
+          }, 800);
+        }
+      }, 250);
+
+      // Fallback if the preloader selector is different
+      displayTimer = setTimeout(() => {
+        if (!cancelled) {
+          clearInterval(checkInterval);
+          setShowPopup(true);
+        }
+      }, 15000);
+    };
+
+    if (document.readyState === "complete") {
+      startPopupCheck();
+    } else {
+      window.addEventListener("load", startPopupCheck, {
+        once: true,
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", startPopupCheck);
+      clearInterval(checkInterval);
+      clearTimeout(displayTimer);
+    };
   }, [pathname]);
 
-  if (pathname !== "/" || popupImages.length === 0) {
+  // Prevent background scrolling while popup is open
+  useEffect(() => {
+    if (!showPopup) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        handleClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [showPopup]);
+
+  if (pathname !== "/" || !showPopup || popupImages.length === 0) {
     return null;
   }
 
   const currentImage = popupImages[currentIndex];
 
   const handleNext = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === popupImages.length - 1 ? 0 : prevIndex + 1,
-    );
+    setCurrentIndex((prev) => (prev === popupImages.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleClose = () => {
+    localStorage.setItem("homePopupShown", "true");
+    setShowPopup(false);
   };
 
   return (
     <div
-      className="modal fade"
-      id="homePopupModal"
-      tabIndex={-1}
-      aria-labelledby="homePopupModalLabel"
-      aria-hidden="true"
+      className="home-popup-overlay"
+      onClick={handleClose}
+      role="presentation"
     >
-      <div className="modal-dialog modal-dialog-centered modal-lg">
-        <div className="modal-content border-0">
-          <div className="modal-header">
-            <h5 className="modal-title" id="homePopupModalLabel">
-              {currentImage.title}
-            </h5>
+      <div
+        className="home-popup-content"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="homePopupTitle"
+      >
+        {/* Header */}
+        <div className="home-popup-header">
+          <h5 id="homePopupTitle">{currentImage.title}</h5>
 
-            <button
-              type="button"
-              className="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            />
-          </div>
+          <button
+            type="button"
+            className="home-popup-close"
+            onClick={handleClose}
+            aria-label="Close popup"
+          >
+            &times;
+          </button>
+        </div>
 
-          <div className="modal-body">
+        {/* Image */}
+        <div className="home-popup-body">
+          <a
+            href="/admission"
+            aria-label="View admission details"
+            className="home-popup-image-link"
+          >
             <Image
               key={currentImage.id}
               src={currentImage.image}
               alt={currentImage.title}
               width={800}
-              height={500}
-              className="w-100"
+              height={450}
               priority
+              className="home-popup-image"
             />
-          </div>
+          </a>
+        </div>
 
-          <div className="modal-footer">
-            {popupImages.length > 1 && (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={handleNext}
-              >
-                Next
-              </button>
-            )}
-
+        {/* Footer */}
+        <div className="home-popup-footer">
+          {popupImages.length > 1 && (
             <button
               type="button"
-              className="btn btn-secondary"
-              data-bs-dismiss="modal"
+              className="btn btn-primary"
+              onClick={handleNext}
             >
-              Close
+              Next
             </button>
-          </div>
+          )}
+
+          <button
+            type="button"
+            className="btn btn-secondary fs-4"
+            onClick={handleClose}
+          >
+            Close
+          </button>
         </div>
       </div>
     </div>

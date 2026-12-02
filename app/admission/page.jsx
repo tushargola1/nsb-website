@@ -161,7 +161,7 @@ const page = () => {
                         degree/equivalent qualification examination and those
                         who have completed the degree requirements and are
                         awaiting results can also apply. (This is subject to
-                        fulfillment of above criteria as of 30th June 2024).
+                        fulfillment of above criteria as of 30th June 2027).
                       </div>
                       <div className="rs-scholarships-list">
                         All candidates must also have a valid CAT / XAT / GMAT/
@@ -373,13 +373,20 @@ const page = () => {
               </h6>
               <h6 className="section-title text has-theme-blue mb-10">
                 <span className="fw-bold">PGDM- Energy Management</span>:
-                Admission Closed
+                <a
+                  href="/assets/images/admission/1.jpeg"
+                  target="_blank"
+                  className="fw-bold blue-color-text ms-2"
+                >
+                  Download
+                </a>
               </h6>
               <h6 className="section-title text has-theme-blue mb-10">
                 <span className="fw-bold">PGDM- Executive</span>:{" "}
                 <a
                   href="https://drive.google.com/file/d/1n4zYM9pRtNLiO82yst5KWfPjbbx-PP6Z/view?usp=sharing"
                   target="_blank"
+                  className="fw-bold blue-color-text ms-2"
                 >
                   Download
                 </a>
@@ -448,14 +455,14 @@ const page = () => {
                 >
                   admission@nsb.ac.in
                 </a>
-                -
+                {/* -
                 <a
                   href="https://drive.google.com/file/d/1I-0lXAMonuVEonkndyR2fisFzEDK560y/view?usp=sharing"
                   target="_blank"
                   className="rs-scholarships-description mb-3 blue-color fw-bold ms-2"
                 >
                   Download Prospectus
-                </a>
+                </a> */}
               </p>
             </div>
           </div>
