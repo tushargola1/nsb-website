@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -19,78 +20,83 @@ export default function HomePopup() {
   const [showPopup, setShowPopup] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Wait for the page and preloader to finish
+  // Runs only once when the component initially mounts.
+  // Client-side navigation back to Home will not trigger it again.
   useEffect(() => {
-    if (pathname !== "/") {
-      setShowPopup(false);
-      return;
-    }
-
-    if (localStorage.getItem("homePopupShown") === "true") {
-      return;
-    }
+    if (pathname !== "/") return;
 
     let cancelled = false;
     let checkInterval;
     let displayTimer;
+    let fallbackTimer;
 
-    const preloaderSelectors = [".preloader", "#preloader", ".rs-preloader"];
+    const preloaderSelectors = [
+      ".preloader",
+      "#preloader",
+      ".rs-preloader",
+    ];
 
     const isPreloaderVisible = () => {
-      const preloader = document.querySelector(preloaderSelectors.join(","));
+      const preloader = document.querySelector(
+        preloaderSelectors.join(",")
+      );
 
       if (!preloader) return false;
 
       const styles = window.getComputedStyle(preloader);
+      const rect = preloader.getBoundingClientRect();
 
       return (
         styles.display !== "none" &&
         styles.visibility !== "hidden" &&
         Number(styles.opacity) > 0 &&
-        preloader.getBoundingClientRect().height > 0
+        rect.width > 0 &&
+        rect.height > 0
       );
     };
 
-    const startPopupCheck = () => {
-      checkInterval = setInterval(() => {
-        if (!isPreloaderVisible()) {
-          clearInterval(checkInterval);
+    const openPopup = () => {
+      if (cancelled) return;
 
-          // Small delay after preloader disappears
-          displayTimer = setTimeout(() => {
-            if (!cancelled) {
-              setShowPopup(true);
-            }
-          }, 800);
-        }
-      }, 250);
+      clearInterval(checkInterval);
+      clearTimeout(fallbackTimer);
 
-      // Fallback if the preloader selector is different
+      // Wait for the homepage to paint behind the popup
       displayTimer = setTimeout(() => {
         if (!cancelled) {
-          clearInterval(checkInterval);
           setShowPopup(true);
         }
-      }, 15000);
+      }, 700);
     };
 
-    if (document.readyState === "complete") {
-      startPopupCheck();
-    } else {
-      window.addEventListener("load", startPopupCheck, {
-        once: true,
-      });
-    }
+    const checkPreloader = () => {
+      if (!isPreloaderVisible()) {
+        clearInterval(checkInterval);
+        openPopup();
+      }
+    };
+
+    // Start checking immediately
+    checkInterval = setInterval(checkPreloader, 100);
+    checkPreloader();
+
+    // Fallback in case the preloader selector does not match
+    fallbackTimer = setTimeout(() => {
+      openPopup();
+    }, 15000);
 
     return () => {
       cancelled = true;
-      window.removeEventListener("load", startPopupCheck);
       clearInterval(checkInterval);
       clearTimeout(displayTimer);
+      clearTimeout(fallbackTimer);
     };
-  }, [pathname]);
 
-  // Prevent background scrolling while popup is open
+    // Intentionally run only on initial component mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Lock background scrolling while popup is open
   useEffect(() => {
     if (!showPopup) return;
 
@@ -128,11 +134,12 @@ export default function HomePopup() {
   const currentImage = popupImages[currentIndex];
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev === popupImages.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) =>
+      prev === popupImages.length - 1 ? 0 : prev + 1
+    );
   };
 
   const handleClose = () => {
-    localStorage.setItem("homePopupShown", "true");
     setShowPopup(false);
   };
 
@@ -149,7 +156,6 @@ export default function HomePopup() {
         aria-modal="true"
         aria-labelledby="homePopupTitle"
       >
-        {/* Header */}
         <div className="home-popup-header">
           <h5 id="homePopupTitle">{currentImage.title}</h5>
 
@@ -163,7 +169,6 @@ export default function HomePopup() {
           </button>
         </div>
 
-        {/* Image */}
         <div className="home-popup-body">
           <a
             href="/admission"
@@ -182,7 +187,6 @@ export default function HomePopup() {
           </a>
         </div>
 
-        {/* Footer */}
         <div className="home-popup-footer">
           {popupImages.length > 1 && (
             <button

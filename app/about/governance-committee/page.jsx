@@ -12,14 +12,14 @@ const page = () => {
      
     },
 
-    {
-      id: 2,
-      image:
-        "/assets/images/faculty/faculty-details/NSB Faculty/R Gopichandran.webp",
-      name: "Prof. R. Gopichandran",
-      position1: "Member",
+    // {
+    //   id: 2,
+    //   image:
+    //     "/assets/images/faculty/faculty-details/NSB Faculty/R Gopichandran.webp",
+    //   name: "Prof. R. Gopichandran",
+    //   position1: "Member",
     
-    },
+    // },
     {
       id: 3,
       image: "/assets/images/faculty/abhinav.png",
@@ -50,7 +50,7 @@ const page = () => {
                   {governingBodyData.map((item, id) => {
                     return (
                       <div className="col-lg-3 col-md-5 col-12" key={id}>
-                        <TeamCard2 data={item} />
+                        <TeamCard2 data={item} defaultCursor={true} />
                       </div>
                     );
                   })}

@@ -25,7 +25,8 @@ const Announcement = () => {
           </li>
           <li className={styles.missionLiContent}>
             <Link href="/admission">
-                          Admission Open for PGDM – Energy Management for Academic Year 2027-28
+                                       Admission Open for PGDM - Energy Management for 2027-29 Batch
+
             </Link>
           </li>
           <li className={styles.missionLiContent}>

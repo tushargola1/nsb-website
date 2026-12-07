@@ -23228,3 +23228,6 @@ p  {
 .blue-color-text{
   color: var(--rs-theme-blue) !important;
 }
+.default-cursor{
+  cursor: default !important;
+}

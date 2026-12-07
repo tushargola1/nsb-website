@@ -18,12 +18,12 @@ export const HomeBannerData = [
   //   title: "",
   //   description: "",
   // },
-  {
-    id: 5,
-    src: "/assets/images/homebanner/5.png",
-    title: "",
-    description: "",
-  },
+  // {
+  //   id: 5,
+  //   src: "/assets/images/homebanner/5.png",
+  //   title: "",
+  //   description: "",
+  // },
   {
     id: 21,
     src: "/assets/images/homebanner/14.png",

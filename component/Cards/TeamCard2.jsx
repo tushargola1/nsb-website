@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const TeamCard2 = ({ data }) => {
+const TeamCard2 = ({ data, defaultCursor=false }) => {
+  console.log("data", defaultCursor);
   return (
     <div className="rs-team-four">
       <div className="rs-team-item ">
         <div className="rs-team-thumb">
-          <Link href={""}>
+          <Link href={""} className={defaultCursor ? "default-cursor" : ""}>
             <Image
               src={data.image}
               width={200}
@@ -22,7 +23,7 @@ const TeamCard2 = ({ data }) => {
             <h6
               className={`rs-team-title underline `}
             >
-              <Link href={""}>{data.name}</Link>
+              <Link href={""} className={defaultCursor ? "default-cursor" : ""}>{data.name}</Link>
             </h6>
 
             {data.position && (

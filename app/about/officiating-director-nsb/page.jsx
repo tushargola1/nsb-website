@@ -5,7 +5,10 @@ import Link from "next/link";
 export default function About() {
   return (
     <>
-      <Breadcrump currentPage="Director, NTPC School of Business" parentPage="About" />
+      <Breadcrump
+        currentPage="Director, NTPC School of Business"
+        parentPage="About"
+      />
       <section className="rs-team-details-details-area rs-team-details section-space">
         <div className="container">
           <div className="row align-items-center">
@@ -15,13 +18,13 @@ export default function About() {
                 <div className="rs-team-details-thumb-wrapper">
                   <div className="rs-team-details-author-thumb">
                     <Image
-                      src="/assets/images/about/officiating.jpg"
+                      src="/assets/images/faculty/abhinav.png"
                       alt=""
                       width={200}
                       height={300}
                       style={{
                         width: "100%",
-                        height: " 100%",  
+                        height: " 100%",
                         objectFit: "contain",
                       }}
                       priority
@@ -29,10 +32,10 @@ export default function About() {
                   </div>
                   <div className="rs-team-details-author-info text-center">
                     <h5 className="rs-team-details-author-name">
-                      Dr. R Gopichandran
+                      Dr. Abhinav Jindal
                     </h5>
                     <span className="rs-team-details-author-desig">
-                     Officiating Director, NTPC School Of Business
+                      Officiating Director, NTPC School Of Business
                     </span>
                   </div>
                 </div>
@@ -40,25 +43,21 @@ export default function About() {
                 {/* Right content */}
                 <div className="rs-team-details-content-wrapper">
                   <h3 className="rs-team-details-title">
-                 Officiating Director, NTPC School of Business
+                    Officiating Director, NTPC School of Business
                   </h3>
                   <p className="">
-                    Dr. R Gopichandran’s work over 37 years has been on
-                    principles and practice of preventive management including
-                    mitigation and chemical ecology-centered adaptation
-                    strategies. His most important contributions pertain to
-                    technical / compliance assistance for ozone layer
-                    protection, at the national, regional and global levels.
-                  </p>
-                  <p className="">
-                    He holds two doctoral degrees in the areas of microbial and
-                    chemical ecology, and a degree in law, and is a Fellow of the
-                    Indian Geophysical Union, the National Environmntal Science Academy and the Andhra Pradesh Akademi of
-                    Sciences.
-                  </p>
-                  <p className="">
-                    He is also an alumnus of the International Visitors
-                    Leadership Programme of the Department of State, USA.
+                    Dr. Abhinav Jindal is a leading economist with a Ph.D. in
+                    Economics from IIM Indore, over 22+ years energy/power
+                    industry experience and 50+ top-tier international
+                    publications including peer reviewed Journal Articles, Case
+                    studies, Book chapters and Reports in energy, economics,
+                    finance, environment and policy domain. He has written over
+                    50+ OPEDs/Policy briefs which have featured in various
+                    popular media outlets in India and globally. His research
+                    focuses on Transition Finance, Coal Plants, Climate
+                    Risks-Transition and Physical risks, State Owned Enterprises
+                    (SoEs), Energy transition, Carbon Markets, Power Markets and
+                    Scaling Emerging Renewable Energy Technologies.
                   </p>
                 </div>
               </div>
