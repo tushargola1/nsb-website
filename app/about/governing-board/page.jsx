@@ -40,7 +40,7 @@ const page = () => {
     {
       id: 5,
       image:
-        "/assets/dummy-boy.jpg",
+        "/assets/images/faculty/abhinav.png",
       name: "Dr. Abhinav Jindal",
       position: "Member",
     },

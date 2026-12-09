@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import API_BASE_URL from "@/utils/api";
 import { useState } from "react";
+
 export default function Footer() {
   const [quickEnquiry, setQuickEnquiry] = useState({
     name: "",
@@ -238,7 +239,7 @@ export default function Footer() {
                     </div>
                   </div>
                   <div className="rs-footer-widget footer-1-col-4">
-                    <h5 className="rs-footer-widget-title">Quick Enquiry</h5>
+                    <h5 className="rs-footer-widget-title">Admission Enquiry</h5>
 
                     <form
                       onSubmit={handleQuickEnquirySubmit}

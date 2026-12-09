@@ -23231,3 +23231,16 @@ p  {
 .default-cursor{
   cursor: default !important;
 }
+.admission-form-enquiry input , .admission-form-enquiry .form-select{
+  border: 2px solid var(--rs-theme-blue) !important;
+}
+.admission-form-enquiry input::placeholder, .admission-form-enquiry textarea::placeholder{
+  color: black !important;
+}
+
+.admission-form-enquiry .form-select{
+  color: black !important;
+      height: 50px;
+      font-size: 16px;
+      padding-left: 23px;
+}
