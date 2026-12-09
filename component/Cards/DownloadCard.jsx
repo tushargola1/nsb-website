@@ -7,6 +7,7 @@ const DownloadCard = ({
   item,
   enablePdfModal = false,
   buttonLabel = "Download",
+   openDirectly = false,
 }) => {
   const [showModal, setShowModal] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -33,14 +34,20 @@ const DownloadCard = ({
     };
   }, [showModal]);
 
-  const handleDownload = () => {
-    if (enablePdfModal) {
-      setShowModal(true);
-    } else {
-      window.open(item.url, "_blank", "noopener,noreferrer");
-    }
-  };
 
+
+  const handleDownload = () => {
+  if (openDirectly) {
+    window.open(item.url, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  if (enablePdfModal) {
+    setShowModal(true);
+  } else {
+    window.open(item.url, "_blank", "noopener,noreferrer");
+  }
+};
   return (
     <>
       <div

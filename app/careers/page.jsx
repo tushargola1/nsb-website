@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -13,17 +12,17 @@ const Career = () => {
     {
       id: 1,
       name: "Advertisement",
-      url: "/assets/files/Newspaper-Adv.pdf",
+      url: "/assets/files/career/JD-for-Admission-Councellor.pdf",
     },
     {
       id: 2,
       name: "Application Form",
-      url: "/assets/files/Application_Form_for_Director_NSB.pdf",
+      url: "/assets/files/career/Application-Form-for-Admission-Councellor.pdf",
     },
     {
       id: 3,
-      name: "Qualifying Requirements",
-      url: "/assets/files/NSB_Director_QR.pdf",
+      name: "Application Link",
+      url: "https://forms.gle/7kZVD9pAxVeezWUp6",
     },
   ];
 
@@ -36,25 +35,22 @@ const Career = () => {
           <div className="section-space-top">
             <div className="section-title-wrapper">
               <div className="rs-about-wrapper margin-15">
-
                 {/* Archive Accordion */}
                 <div className="accordion" id="careerAccordion">
                   <div className="accordion-item">
-                    <h2 className="accordion-header">
+                    {/* <h2 className="accordion-header">
                       <button
                         className={`accordion-button ${
                           isArchiveOpen ? "" : "collapsed"
                         }`}
                         type="button"
-                        onClick={() =>
-                          setIsArchiveOpen((prev) => !prev)
-                        }
+                        onClick={() => setIsArchiveOpen((prev) => !prev)}
                         aria-expanded={isArchiveOpen}
                         aria-controls="careerArchive"
                       >
                         Archives
                       </button>
-                    </h2>
+                    </h2> */}
 
                     <div
                       id="careerArchive"
@@ -63,10 +59,9 @@ const Career = () => {
                       }`}
                     >
                       <div className="accordion-body ">
-
                         {/* Advertisement Heading */}
                         <h6 className="section-title has-theme-blue mb-20 ps-0 mt-3">
-                          Advertisement for the post of Director, NSB
+                          Advertisement for the post of Admission Counsellors
                         </h6>
 
                         {/* Download Cards */}
@@ -79,16 +74,16 @@ const Career = () => {
                               <DownloadCard
                                 item={item}
                                 enablePdfModal={true}
+                                buttonLabel={item.id === 3 ? "Link" : undefined}
+                                openDirectly = {item.id === 3 ? true : false}
                               />
                             </div>
                           ))}
                         </div>
-
                       </div>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
