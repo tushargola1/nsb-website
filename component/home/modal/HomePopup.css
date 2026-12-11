@@ -61,14 +61,45 @@
   min-height: 0;
 }
 
-.home-popup-image {
+/* Image Slider */
+.home-popup-image-link {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.home-popup-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+}
+
+/* Both images occupy the same grid cell */
+.home-popup-slide {
+  grid-area: 1 / 1;
   display: block;
   width: 100%;
   height: auto;
   max-height: 65vh;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: opacity;
 }
 
+.home-popup-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Footer */
 .home-popup-footer {
   display: flex;
   justify-content: flex-end;
@@ -78,6 +109,7 @@
   flex-shrink: 0;
 }
 
+/* Popup animation */
 @keyframes popupFadeIn {
   from {
     opacity: 0;
@@ -96,7 +128,7 @@
     max-width: 650px;
   }
 
-  .home-popup-image {
+  .home-popup-slide {
     max-height: 60vh;
   }
 }
@@ -131,7 +163,7 @@
     padding: 10px;
   }
 
-  .home-popup-image {
+  .home-popup-slide {
     max-height: 65vh;
   }
 
@@ -153,5 +185,16 @@
 
   .home-popup-body {
     padding: 8px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .home-popup-slide {
+    transition: none;
+  }
+
+  .home-popup-content {
+    animation: none;
   }
 }

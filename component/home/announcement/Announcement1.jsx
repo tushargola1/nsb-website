@@ -16,8 +16,13 @@ const Announcement1 = () => {
       <div className={styles.marquee}>
         <ul className={styles.track}>
           <li className={styles.missionLiContent}>
-            <Link href="/admission">
+            <Link href="/admission" className={styles.missionLiContentLink}>
              Admission Open for PGDM - Energy Management for 2027-29 Batch
+            </Link>
+          </li>
+          <li className={styles.missionLiContent}>
+            <Link href="/careers" className={styles.missionLiContentLink}>
+             Advertisement for the post of Admission Counsellors
             </Link>
           </li>
         </ul>

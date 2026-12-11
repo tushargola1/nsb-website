@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,34 +11,42 @@ const popupImages = [
     image: "/assets/images/admission/1.jpeg",
     title: "Admission Open for PGDM – Energy Management",
   },
+  {
+    id: 2,
+    image: "/assets/images/admission/2.jpeg",
+    title: "Admission Open for PGDM – Energy Management",
+  },
 ];
 
+// Remembers popup dismissal until the page is fully reloaded
+let popupDismissed = false;
 export default function HomePopup() {
   const pathname = usePathname();
 
   const [showPopup, setShowPopup] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Runs only once when the component initially mounts.
-  // Client-side navigation back to Home will not trigger it again.
+  // Preload all popup images
   useEffect(() => {
-    if (pathname !== "/") return;
+    popupImages.forEach((item) => {
+      const img = new window.Image();
+      img.src = item.image;
+    });
+  }, []);
+
+  // Show popup after preloader finishes
+  useEffect(() => {
+    if (pathname !== "/" || popupDismissed) return;
 
     let cancelled = false;
     let checkInterval;
     let displayTimer;
     let fallbackTimer;
 
-    const preloaderSelectors = [
-      ".preloader",
-      "#preloader",
-      ".rs-preloader",
-    ];
+    const preloaderSelectors = [".preloader", "#preloader", ".rs-preloader"];
 
     const isPreloaderVisible = () => {
-      const preloader = document.querySelector(
-        preloaderSelectors.join(",")
-      );
+      const preloader = document.querySelector(preloaderSelectors.join(","));
 
       if (!preloader) return false;
 
@@ -56,14 +63,13 @@ export default function HomePopup() {
     };
 
     const openPopup = () => {
-      if (cancelled) return;
+      if (cancelled || popupDismissed) return;
 
       clearInterval(checkInterval);
       clearTimeout(fallbackTimer);
 
-      // Wait for the homepage to paint behind the popup
       displayTimer = setTimeout(() => {
-        if (!cancelled) {
+        if (!cancelled && !popupDismissed) {
           setShowPopup(true);
         }
       }, 700);
@@ -71,19 +77,14 @@ export default function HomePopup() {
 
     const checkPreloader = () => {
       if (!isPreloaderVisible()) {
-        clearInterval(checkInterval);
         openPopup();
       }
     };
 
-    // Start checking immediately
     checkInterval = setInterval(checkPreloader, 100);
     checkPreloader();
 
-    // Fallback in case the preloader selector does not match
-    fallbackTimer = setTimeout(() => {
-      openPopup();
-    }, 15000);
+    fallbackTimer = setTimeout(openPopup, 15000);
 
     return () => {
       cancelled = true;
@@ -91,10 +92,7 @@ export default function HomePopup() {
       clearTimeout(displayTimer);
       clearTimeout(fallbackTimer);
     };
-
-    // Intentionally run only on initial component mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [pathname]);
 
   // Lock background scrolling while popup is open
   useEffect(() => {
@@ -127,21 +125,32 @@ export default function HomePopup() {
     };
   }, [showPopup]);
 
+  // Automatic slider - every 3 seconds
+  useEffect(() => {
+    if (!showPopup || popupImages.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % popupImages.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [showPopup]);
+
+  // Manual next slide
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % popupImages.length);
+  };
+
+  const handleClose = () => {
+    popupDismissed = true;
+    setShowPopup(false);
+  };
+
   if (pathname !== "/" || !showPopup || popupImages.length === 0) {
     return null;
   }
 
   const currentImage = popupImages[currentIndex];
-
-  const handleNext = () => {
-    setCurrentIndex((prev) =>
-      prev === popupImages.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const handleClose = () => {
-    setShowPopup(false);
-  };
 
   return (
     <div
@@ -156,6 +165,7 @@ export default function HomePopup() {
         aria-modal="true"
         aria-labelledby="homePopupTitle"
       >
+        {/* Header */}
         <div className="home-popup-header">
           <h5 id="homePopupTitle">{currentImage.title}</h5>
 
@@ -169,29 +179,37 @@ export default function HomePopup() {
           </button>
         </div>
 
+        {/* Crossfade Slider */}
         <div className="home-popup-body">
           <a
             href="/admission"
             aria-label="View admission details"
             className="home-popup-image-link"
           >
-            <Image
-              key={currentImage.id}
-              src={currentImage.image}
-              alt={currentImage.title}
-              width={800}
-              height={450}
-              priority
-              className="home-popup-image"
-            />
+            <div className="home-popup-slider">
+              {popupImages.map((item, index) => (
+                <Image
+                  key={item.id}
+                  src={item.image}
+                  alt={item.title}
+                  width={800}
+                  height={450}
+                  priority={index === 0}
+                  className={`home-popup-slide ${
+                    currentIndex === index ? "active" : ""
+                  }`}
+                />
+              ))}
+            </div>
           </a>
         </div>
 
+        {/* Footer */}
         <div className="home-popup-footer">
           {popupImages.length > 1 && (
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn home-popup-next-button fs-4"
               onClick={handleNext}
             >
               Next

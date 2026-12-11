@@ -23244,3 +23244,8 @@ p  {
       font-size: 16px;
       padding-left: 23px;
 }
+
+.home-popup-next-button{
+  background: var(--rs-theme-blue) !important;
+  color: var(--rs-white) !important;
+}

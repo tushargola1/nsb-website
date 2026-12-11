@@ -21,11 +21,13 @@ import Placement from "@/component/home/Placement";
 import Recruiters from "@/component/common/recruiters/Recruiters";
 import Testimonials from "@/component/common/testimonials/Testimonials";
 import ScheduledAnnouncement from "@/component/home/announcement/ScheduledAnnouncement";
+import Announcement1 from "@/component/home/announcement/Announcement1";
 
 export default function Home() {
   return (
     <>
-   <ScheduledAnnouncement />
+   {/* <ScheduledAnnouncement /> */}
+   <Announcement1/>
       <HeroBanner />
       <Announcement />
       {/* <Features /> */}

@@ -28,18 +28,27 @@
   display: flex;
   justify-content: center;
 }
-
 .missionLiContent {
   list-style: none;
   color: var(--dark-blue);
   font-weight: 700;
+  position: relative;
 }
 
-.missionLiContent a {
+.missionLiContentLink {
   color: red;
   text-decoration: none;
 }
 
+/* Show | before every li except the first */
+.missionLiContent:not(:first-child)::before {
+     content: "|";
+    font-size: 28px;
+    position: absolute;
+    top: -15px;
+    font-weight: 500;
+    left: -32px;
+}
 .track {
   display: flex;
   align-items: center;
@@ -47,6 +56,7 @@
   white-space: nowrap;
   padding: 0;
   margin: 0;
+  gap:50px;
   animation: directorMarquee 12s linear infinite;
 }
 .track:hover {
