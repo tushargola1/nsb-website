@@ -197,4 +197,9 @@ export const VyaptiNewsletter = [
     name: "Vyapti Newsletter 2026; Vol 6 Issue-11",
     url: "/assets/files/VyaptiVol6iss11.pdf",
   },
+  {
+    id: 40,
+    name: "Vyapti Newsletter 2026; Vol 6 Issue-12",
+    url: "/assets/files/VyaptiVol6iss12.pdf",
+  },
 ];
