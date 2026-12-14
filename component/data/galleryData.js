@@ -375,6 +375,11 @@ export const galleryData = {
   ],
   "Student Activities": [
     {
+    src: "/assets/images/homebanner/18.jpeg",
+    title: "SANRAKSHAN 2026",
+    description: "Participants from NSB’s Executive Batch visited SANRAKSHAN 2026 – Business Sustainability Conclave, organised by IIM Lucknow, at its Noida Campus.",
+    },
+    {
       src: "/assets/images/gallery/STUDENT1.webp",
       title: "Run for Unity",
       description:

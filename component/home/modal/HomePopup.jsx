@@ -10,11 +10,13 @@ const popupImages = [
     id: 1,
     image: "/assets/images/admission/1.jpeg",
     title: "Admission Open for PGDM – Energy Management",
+    link: "",
   },
   {
     id: 2,
     image: "/assets/images/admission/2.jpeg",
     title: "Admission Open for PGDM – Energy Management",
+    link: "https://zoom.us/meeting/register/u-ocVnc2T5e6bzso7qQF6w",
   },
 ];
 
@@ -131,7 +133,7 @@ export default function HomePopup() {
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % popupImages.length);
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
   }, [showPopup]);
@@ -182,7 +184,9 @@ export default function HomePopup() {
         {/* Crossfade Slider */}
         <div className="home-popup-body">
           <a
-            href="/admission"
+            href={currentImage.link || "/admission"}
+            target={currentImage.link ? "_blank" : "_self"}
+            rel={currentImage.link ? "noopener noreferrer" : undefined}
             aria-label="View admission details"
             className="home-popup-image-link"
           >
