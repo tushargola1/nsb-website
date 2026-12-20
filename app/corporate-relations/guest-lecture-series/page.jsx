@@ -9,28 +9,29 @@ import "yet-another-react-lightbox/styles.css";
 const page = () => {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const GuestLectureGallery = Array.from({ length: 42 }, (_, index) => {
+const GuestLectureGallery = [
+  {
+    id: 45,
+    img: "/assets/images/guestlecture/45.jpeg",
+  },
+  {
+    id: 16,
+    img: "/assets/images/guestlecture/16.webp",
+  },
+  ...Array.from({ length: 42 }, (_, index) => {
     let id = index + 1;
 
-    if (id >= 11) id += 1; // Skip 11
-    if (id >= 33) id += 1; // Skip 33
+    if (id >= 11) id += 1;
+    if (id >= 33) id += 1;
 
-    let extension = "webp";
-
-    if (id === 38) extension = "jpg";
+    let extension = id === 38 ? "jpg" : "webp";
 
     return {
       id,
       img: `/assets/images/guestlecture/${id}.${extension}`,
     };
-  });
-
-  const firstIndex = GuestLectureGallery.findIndex((item) => item.id === 16);
-
-  if (firstIndex !== -1) {
-    const [first] = GuestLectureGallery.splice(firstIndex, 1);
-    GuestLectureGallery.unshift(first);
-  }
+  }).filter((item) => item.id !== 16),
+];
   return (
     <div>
       <Breadcrump

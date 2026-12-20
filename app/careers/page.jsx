@@ -38,7 +38,7 @@ const Career = () => {
                 {/* Archive Accordion */}
                 <div className="accordion" id="careerAccordion">
                   <div className="accordion-item">
-                    {/* <h2 className="accordion-header">
+                    <h2 className="accordion-header">
                       <button
                         className={`accordion-button ${
                           isArchiveOpen ? "" : "collapsed"
@@ -50,7 +50,7 @@ const Career = () => {
                       >
                         Archives
                       </button>
-                    </h2> */}
+                    </h2>
 
                     <div
                       id="careerArchive"

@@ -140,7 +140,7 @@ export default function Footer() {
                       <Image
                         src="/assets/images/logo/nsblogowhite.png"
                         width={280}
-                        height={70}
+                        height={100}
                         alt="NSB Logo"
                         priority
                       />
