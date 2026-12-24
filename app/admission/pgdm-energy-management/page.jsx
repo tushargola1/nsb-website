@@ -26,7 +26,7 @@ const page = () => {
 
     return {
       id,
-      img: `/assets/images/admission/${id}.jpg`,
+      img: `/assets/images/admission/${id}.JPG`,
     };
   });
 
