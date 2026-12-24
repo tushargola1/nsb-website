@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Breadcrump from "@/component/common/breadcrump/Breadcrump";
 import DownloadCard from "@/component/Cards/DownloadCard";
-import Maintenance from "@/component/Maintenance/Maintenance";
 
 const Career = () => {
-  const [isArchiveOpen, setIsArchiveOpen] = useState(true);
+  const [isCounsellorOpen, setIsCounsellorOpen] = useState(true);
+  const [isDirectorOpen, setIsDirectorOpen] = useState(false);
 
-  const careerOpportunities = [
+  const counsellorOpportunities = [
     {
       id: 1,
       name: "Advertisement",
@@ -26,6 +26,24 @@ const Career = () => {
     },
   ];
 
+  const directorOpportunities = [
+    {
+      id: 1,
+      name: "Advertisement",
+      url: "/assets/files/Newspaper-Adv.pdf",
+    },
+    {
+      id: 2,
+      name: "Application Form",
+      url: "/assets/files/Application_Form_for_Director_NSB.pdf",
+    },
+    {
+      id: 3,
+      name: "Qualifying Requirements",
+      url: "/assets/files/NSB_Director_QR.pdf",
+    },
+  ];
+
   return (
     <div>
       <Breadcrump currentPage="Careers" parentPage="Careers" />
@@ -35,38 +53,34 @@ const Career = () => {
           <div className="section-space-top">
             <div className="section-title-wrapper">
               <div className="rs-about-wrapper margin-15">
-                {/* Archive Accordion */}
-                <div className="accordion" id="careerAccordion">
+                <h2 className="accordion-header fs-2 mb-4">Archives</h2>
+                {/* Admission Counsellors Accordion */}
+                <div className="accordion mb-4" id="counsellorAccordion">
                   <div className="accordion-item">
                     <h2 className="accordion-header">
                       <button
                         className={`accordion-button ${
-                          isArchiveOpen ? "" : "collapsed"
+                          isCounsellorOpen ? "" : "collapsed"
                         }`}
                         type="button"
-                        onClick={() => setIsArchiveOpen((prev) => !prev)}
-                        aria-expanded={isArchiveOpen}
-                        aria-controls="careerArchive"
+                        onClick={() => setIsCounsellorOpen((prev) => !prev)}
+                        aria-expanded={isCounsellorOpen}
+                        aria-controls="counsellorContent"
                       >
-                        Archives
+                        Advertisement for the post of Admission Counsellors
+                        (Last date to apply: 16-12 2026)
                       </button>
                     </h2>
 
                     <div
-                      id="careerArchive"
+                      id="counsellorContent"
                       className={`accordion-collapse collapse ${
-                        isArchiveOpen ? "show" : ""
+                        isCounsellorOpen ? "show" : ""
                       }`}
                     >
-                      <div className="accordion-body ">
-                        {/* Advertisement Heading */}
-                        <h6 className="section-title has-theme-blue mb-20 ps-0 mt-3">
-                          Advertisement for the post of Admission Counsellors
-                        </h6>
-
-                        {/* Download Cards */}
+                      <div className="accordion-body">
                         <div className="row g-4 align-items-center justify-content-center">
-                          {careerOpportunities.map((item) => (
+                          {counsellorOpportunities.map((item) => (
                             <div
                               className="col-xl-6 col-lg-6 col-md-6 col-12"
                               key={item.id}
@@ -75,8 +89,48 @@ const Career = () => {
                                 item={item}
                                 enablePdfModal={true}
                                 buttonLabel={item.id === 3 ? "Link" : undefined}
-                                openDirectly = {item.id === 3 ? true : false}
+                                openDirectly={item.id === 3}
                               />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Director NSB Accordion */}
+                <div className="accordion" id="directorAccordion">
+                  <div className="accordion-item">
+                    <h2 className="accordion-header">
+                      <button
+                        className={`accordion-button ${
+                          isDirectorOpen ? "" : "collapsed"
+                        }`}
+                        type="button"
+                        onClick={() => setIsDirectorOpen((prev) => !prev)}
+                        aria-expanded={isDirectorOpen}
+                        aria-controls="directorContent"
+                      >
+                        Advertisement for the post of Director, NSB (Last date
+                        to apply: 20-11-2026)
+                      </button>
+                    </h2>
+
+                    <div
+                      id="directorContent"
+                      className={`accordion-collapse collapse ${
+                        isDirectorOpen ? "show" : ""
+                      }`}
+                    >
+                      <div className="accordion-body">
+                        <div className="row g-4 align-items-center justify-content-center">
+                          {directorOpportunities.map((item) => (
+                            <div
+                              className="col-xl-6 col-lg-6 col-md-6 col-12"
+                              key={item.id}
+                            >
+                              <DownloadCard item={item} enablePdfModal={true} />
                             </div>
                           ))}
                         </div>
@@ -172,7 +226,7 @@ const Career = () => {
             }
           }
 
-          /* Archive Accordion Header */
+          /* Accordion Header */
           .accordion-header .accordion-button {
             background-color: #f5f8fc;
             color: #1670c5;

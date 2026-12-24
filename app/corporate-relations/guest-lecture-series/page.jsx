@@ -11,6 +11,10 @@ const page = () => {
   const [index, setIndex] = useState(0);
 const GuestLectureGallery = [
   {
+    id: 46,
+    img: "/assets/images/guestlecture/46.jpeg",
+  },
+  {
     id: 45,
     img: "/assets/images/guestlecture/45.jpeg",
   },
