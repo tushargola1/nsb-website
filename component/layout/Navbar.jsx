@@ -86,7 +86,16 @@ const NAV_ITEMS = [
       { label: "Vyapti Newsletter", href: "/newsletter" },
     ],
   },
-  { label: "Admissions", href: "/admission" },
+  { label: "Admissions", href: "/admission",children: [
+      {
+        label: "PGDM Energy Management",
+        href: "/admission/pgdm-energy-management",
+      },
+      {
+        label: "PGDM (Executive)",
+        href: "/admission/pgdm-executive",
+      }
+    ], },
   { label: "Careers", href: "/careers" },
 ];
                           
