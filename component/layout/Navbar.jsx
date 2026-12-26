@@ -396,8 +396,11 @@ function MobileItem({ item, depth = 0 }) {
 
 /* ─── Mobile Topbar Dropdown ───────────────────────────── */
 
-function MobileTopbarMenu() {
+function MobileTopbarMenu({ pathname }) {
   const [open, setOpen] = useState(false);
+ useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <div className="nsb-mobile-topbar-menu">
@@ -549,7 +552,7 @@ export default function Navbar() {
 
           {/* Separate Mobile Topbar Menu */}
 
-          <MobileTopbarMenu />
+          <MobileTopbarMenu pathname={pathname} />
 
         </div>
       </div>
