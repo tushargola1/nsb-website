@@ -349,7 +349,7 @@
 }
 .nsb-mob-item.depth-0 > .nsb-mob-row > .nsb-mob-link {
   font: 600 15px var(--nsb-font);
-  color: var(--nsb-green);
+  color: #000;
 }
 .nsb-mob-row {
   display: flex;
@@ -440,9 +440,49 @@
   .nsb-logoband {
     display: none;
   }
+
+  /* Show only contact information in mobile topbar */
   .nsb-topbar {
-    display: none;
+    display: block;
+    background: #fff !important;
+    color: #222;
+    border-bottom: 1px solid #eee;
   }
+
+  .nsb-topbar-inner {
+    padding: 8px 12px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+
+  .top-contact-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 5px 16px !important;
+  }
+
+  .top-contact-info .contact-item {
+    color: #222 !important;
+    font-size: 13px !important;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .top-contact-info .contact-item i {
+    color: var(--nsb-blue);
+  }
+
+  /* Hide Important Links, Mandatory Disclosures, ERP, etc. */
+  .nsb-topbar-links {
+    display: none !important;
+  }
+
   .nsb-navbar-inner {
     height: 58px;
   }
@@ -456,6 +496,12 @@
 }
 .mobile-logo {
   display: none;
+}
+.mobile-logo-div{
+  z-index: 100000;
+}
+.nsb-mob-menu{
+  margin-top: 110px;
 }
 @media (max-width: 992px) {
   .mobile-logo {
@@ -488,4 +534,171 @@
 }
 .nsb-sticky-logo.nsb-sticky-logo--visible{
     display: none;
+}
+
+/* Mobile Utility Links */
+.nsb-mobile-utility-links {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 2px solid #eeeeee;
+}
+
+.nsb-mobile-utility-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nsb-green);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nsb-mobile-utility-links .nsb-mob-link {
+  font-size: 14px;
+}
+
+.nsb-mobile-utility-links .nsb-mob-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+
+/* ─── Mobile Topbar Quick Links ───────────────────────── */
+
+.nsb-mobile-topbar-menu {
+  display: none;
+  position: relative;
+}
+
+.nsb-mobile-topbar-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--nsb-green);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nsb-mobile-topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -285%;
+  width: min(310px, calc(100vw - 24px));
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 15px;
+  z-index: 2000;
+  text-align: left;
+}
+
+.nsb-mobile-topbar-dropdown-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nsb-mobile-topbar-dropdown-section + 
+.nsb-mobile-topbar-dropdown-section {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.nsb-mobile-topbar-dropdown-section strong {
+  color: var(--nsb-green);
+  font-size: 13px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.nsb-mobile-topbar-dropdown a {
+  display: block;
+  padding: 9px 5px;
+  color: #222;
+  text-decoration: none;
+  font: 600 15px var(--nsb-font);
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.nsb-mobile-topbar-dropdown a:hover {
+  color: var(--nsb-green);
+}
+
+.nsb-mobile-topbar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nsb-mobile-topbar-list .nsb-mob-item {
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.nsb-mobile-topbar-list .nsb-mob-link {
+  font: 600 15px var(--nsb-font);
+  padding: 9px 5px;
+}
+
+/* ─── Mobile Topbar Responsive ────────────────────────── */
+
+@media (max-width: 575px) {
+  .nsb-logoband {
+    display: none;
+  }
+
+  .nsb-topbar {
+    display: block;
+    background: #fff !important;
+    color: #222;
+    border-bottom: 1px solid #eee;
+  }
+
+  .nsb-topbar-inner {
+    padding: 8px 12px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+  }
+
+  .top-contact-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 5px 12px !important;
+  }
+
+  .top-contact-info .contact-item {
+    color: #222 !important;
+    font-size: 12px !important;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .top-contact-info .contact-item i {
+    color: var(--nsb-blue);
+  }
+
+  .nsb-topbar-links {
+    display: none !important;
+  }
+
+  .nsb-mobile-topbar-menu {
+    display: block;
+  }
+
+  .nsb-navbar-inner {
+    height: 58px;
+  }
 }

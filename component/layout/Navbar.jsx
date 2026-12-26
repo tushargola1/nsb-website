@@ -1,10 +1,15 @@
+
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Offcanvas from "./Offcanvas";
 import "./css/Navbar.css";
-/* ─── Navigation Data ─────────────────────────────────────── */
+
+/* ─── Main Navigation Data ─────────────────────────────── */
+
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
   {
@@ -23,7 +28,10 @@ const NAV_ITEMS = [
             label: "Message from CMD Desk",
             href: "/about/message-from-cmd-desk",
           },
-          { label: "Officiating Director's Message", href: "/about/officiating-director-message" },
+          {
+            label: "Officiating Director's Message",
+            href: "/about/officiating-director-message",
+          },
         ],
       },
     ],
@@ -86,7 +94,10 @@ const NAV_ITEMS = [
       { label: "Vyapti Newsletter", href: "/newsletter" },
     ],
   },
-  { label: "Admissions", href: "/admission",children: [
+  {
+    label: "Admissions",
+    href: "/admission",
+    children: [
       {
         label: "PGDM Energy Management",
         href: "/admission/pgdm-energy-management",
@@ -94,11 +105,14 @@ const NAV_ITEMS = [
       {
         label: "PGDM (Executive)",
         href: "/admission/pgdm-executive",
-      }
-    ], },
+      },
+    ],
+  },
   { label: "Careers", href: "/careers" },
 ];
-                          
+
+/* ─── Important Links Data ─────────────────────────────── */
+
 const IMPORTANT_LINKS = [
   {
     label: "Administrative Staff",
@@ -165,16 +179,11 @@ const IMPORTANT_LINKS = [
       {
         label: "EOA Report 2026-27",
         href: "https://drive.google.com/file/d/1cceBwMubuX0MzShfleExaYa7dLx_5xOB/view?usp=sharing",
-
         redirectUrl:
           "https://drive.google.com/file/d/1cceBwMubuX0MzShfleExaYa7dLx_5xOB/view?usp=sharing",
       },
     ],
   },
-  // {
-  //   label: "Mandatory Disclosures",
-  //   href: "/mandatory-disclosures",
-  // },
   {
     label: "Disclosures",
     href: "/disclosures",
@@ -204,7 +213,23 @@ const IMPORTANT_LINKS = [
     href: "/archives",
   },
 ];
-/* ─── Desktop Dropdown Item ───────────────────────────────── */
+
+/* ─── Quick Links ───────────────────────────────────────── */
+
+const QUICK_LINKS = [
+  { label: "Mandatory Disclosures", href: "/mandatory-disclosures" },
+  { label: "Learning Resource Centre", href: "/learning-resource-centre" },
+  { label: "Testimonials", href: "/testimonials" },
+  {
+    label: "ERP Login",
+    href: "https://nsb.nurecampus.com/dashboard-login",
+    external: true,
+  },
+  { label: "Contact", href: "/contact" },
+];
+
+/* ─── Desktop Dropdown Item ─────────────────────────────── */
+
 function DropdownItem({ item, level = 0 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -212,10 +237,16 @@ function DropdownItem({ item, level = 0 }) {
 
   useEffect(() => {
     function handleClickOutside(e) {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target)) {
+        setOpen(false);
+      }
     }
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   if (!hasChildren) {
@@ -257,16 +288,23 @@ function DropdownItem({ item, level = 0 }) {
           />
         </svg>
       </Link>
+
       <ul
         className={`nsb-submenu nsb-level-${level}${open ? " nsb-open" : ""}`}
       >
         {item.children.map((child) => (
-          <DropdownItem key={child.label} item={child} level={level + 1} />
+          <DropdownItem
+            key={child.label}
+            item={child}
+            level={level + 1}
+          />
         ))}
       </ul>
     </li>
   );
 }
+
+/* ─── Desktop Top Dropdown ─────────────────────────────── */
 
 function TopDropdown() {
   const [open, setOpen] = useState(false);
@@ -285,14 +323,20 @@ function TopDropdown() {
       {open && (
         <ul className="top-dropdown-menu">
           {IMPORTANT_LINKS.map((item) => (
-            <DropdownItem key={item.label} item={item} level={0} />
+            <DropdownItem
+              key={item.label}
+              item={item}
+              level={0}
+            />
           ))}
         </ul>
       )}
     </div>
   );
 }
-/* ─── Mobile Accordion Item ───────────────────────────────── */
+
+/* ─── Mobile Accordion Item ────────────────────────────── */
+
 function MobileItem({ item, depth = 0 }) {
   const [open, setOpen] = useState(false);
   const hasChildren = item.children && item.children.length > 0;
@@ -300,16 +344,29 @@ function MobileItem({ item, depth = 0 }) {
   return (
     <li className={`nsb-mob-item depth-${depth}`}>
       <div className="nsb-mob-row">
-        <Link href={item.href} className="nsb-mob-link">
+        <Link
+          href={item.redirectUrl || item.href}
+          target={item.redirectUrl ? "_blank" : undefined}
+          rel={item.redirectUrl ? "noopener noreferrer" : undefined}
+          className="nsb-mob-link"
+        >
           {item.label}
         </Link>
+
         {hasChildren && (
           <button
             className={`nsb-mob-toggle${open ? " nsb-mob-open" : ""}`}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen((prev) => !prev)}
             aria-label={`Toggle ${item.label}`}
+            aria-expanded={open}
+            type="button"
           >
-            <svg viewBox="0 0 10 6" width="12" height="12" aria-hidden="true">
+            <svg
+              viewBox="0 0 10 6"
+              width="12"
+              height="12"
+              aria-hidden="true"
+            >
               <path
                 d="M1 1l4 4 4-4"
                 stroke="currentColor"
@@ -321,10 +378,15 @@ function MobileItem({ item, depth = 0 }) {
           </button>
         )}
       </div>
+
       {hasChildren && open && (
         <ul className="nsb-mob-sub">
           {item.children.map((child) => (
-            <MobileItem key={child.label} item={child} depth={depth + 1} />
+            <MobileItem
+              key={child.label}
+              item={child}
+              depth={depth + 1}
+            />
           ))}
         </ul>
       )}
@@ -332,25 +394,97 @@ function MobileItem({ item, depth = 0 }) {
   );
 }
 
-/* ─── Main Navbar ─────────────────────────────────────────── */
+/* ─── Mobile Topbar Dropdown ───────────────────────────── */
+
+function MobileTopbarMenu() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="nsb-mobile-topbar-menu">
+      <button
+        type="button"
+        className="nsb-mobile-topbar-trigger"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+      >
+        <i
+          className={`fa-solid ${open ? "fa-close" : "fa-bars"}`}
+        ></i>
+      </button>
+
+      {open && (
+        <div className="nsb-mobile-topbar-dropdown">
+          <div className="nsb-mobile-topbar-dropdown-section">
+            <strong>Important Links</strong>
+
+            <ul className="nsb-mobile-topbar-list">
+              {IMPORTANT_LINKS.map((item) => (
+                <MobileItem
+                  key={item.label}
+                  item={item}
+                  depth={0}
+                />
+              ))}
+            </ul>
+          </div>
+
+          <div className="nsb-mobile-topbar-dropdown-section">
+            <strong>Quick Links</strong>
+
+            {QUICK_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Main Navbar ──────────────────────────────────────── */
+
 export default function Navbar() {
   const [sticky, setSticky] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [offcanvasOpen, setOffcanvasOpen] = useState(false);
 
+  const pathname = usePathname();
+
+  // Close drawer only after the route pathname changes.
+  // Clicking the current page will not close the drawer.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Sticky navbar
   useEffect(() => {
     const onScroll = () => {
       const shouldStick = window.scrollY > 100;
 
-      setSticky((prev) => (prev !== shouldStick ? shouldStick : prev));
+      setSticky((prev) =>
+        prev !== shouldStick ? shouldStick : prev
+      );
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
-  /* lock body when mobile menu is open */
+  // Lock body scrolling while drawer or offcanvas is open
   useEffect(() => {
-    document.body.style.overflow = mobileOpen || offcanvasOpen ? "hidden" : "";
+    document.body.style.overflow =
+      mobileOpen || offcanvasOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -358,9 +492,13 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Top utility bar ───────────────────────────────── */}
-      <div className="nsb-topbar bg-white ">
+      {/* ── Top Utility Bar ─────────────────────────────── */}
+
+      <div className="nsb-topbar bg-white">
         <div className="nsb-topbar-inner">
+
+          {/* Contact Information */}
+
           <div className="top-contact-info d-flex align-items-center gap-4 flex-wrap text-dark">
             <a
               href="tel:+919958880671"
@@ -377,41 +515,50 @@ export default function Navbar() {
               <i className="fas fa-envelope me-2"></i>
               admission@nsb.ac.in
             </a>
-            {/* <a
-              href="mailto:contact@nsb.ac.in"
-              className="contact-item fs-4 fw-semibold"
-            >
-              <i className="fas fa-envelope me-2"></i>
-              contact@nsb.ac.in
-            </a> */}
           </div>
+
+          {/* Desktop Topbar Links */}
+
           <div className="nsb-topbar-links fw-semibold">
             <TopDropdown />
+
             <Link href="/mandatory-disclosures">
-             Mandatory Disclosures
+              Mandatory Disclosures
             </Link>
+
             <Link href="/learning-resource-centre">
               Learning Resource Centre
             </Link>
-            <Link href="/testimonials">Testimonials</Link>
+
+            <Link href="/testimonials">
+              Testimonials
+            </Link>
+
             <Link
               href="https://nsb.nurecampus.com/dashboard-login"
               target="_blank"
+              rel="noopener noreferrer"
             >
               ERP Login
             </Link>
-            <Link
-              href="/contact"
-            >
+
+            <Link href="/contact">
               Contact
             </Link>
           </div>
+
+          {/* Separate Mobile Topbar Menu */}
+
+          <MobileTopbarMenu />
+
         </div>
       </div>
 
-      {/*  Logo band */}
-      <div className="nsb-logoband ">
+      {/* ── Logo Band ───────────────────────────────────── */}
+
+      <div className="nsb-logoband">
         <div className="nsb-logoband-inner container px-0">
+
           <Link href="/" className="nsb-logo-wrap">
             <Image
               src="/assets/images/logo/nsblogo.webp"
@@ -421,6 +568,7 @@ export default function Navbar() {
               priority
             />
           </Link>
+
           <div className="nsb-logo-wrap nsb-logo-center">
             <Image
               src="/assets/images/logo/midlogo.jpg"
@@ -430,6 +578,7 @@ export default function Navbar() {
               priority
             />
           </div>
+
           <div className="nsb-logo-wrap">
             <Image
               src="/assets/images/logo/ntpclogo.webp"
@@ -439,16 +588,24 @@ export default function Navbar() {
               priority
             />
           </div>
+
         </div>
       </div>
 
-      {/* ── Main sticky navbar ────────────────────────────── */}
-      <header className={`nsb-navbar${sticky ? " nsb-navbar--sticky" : ""}`}>
+      {/* ── Main Sticky Navbar ──────────────────────────── */}
+
+      <header
+        className={`nsb-navbar${sticky ? " nsb-navbar--sticky" : ""}`}
+      >
         <div className="nsb-navbar-inner justify-content-between">
-          {/* Sticky-only logo (hidden when not sticky) */}
+
+          {/* Sticky Logo */}
+
           <Link
             href="/"
-            className={`nsb-sticky-logo${sticky ? " nsb-sticky-logo--visible" : ""}`}
+            className={`nsb-sticky-logo${
+              sticky ? " nsb-sticky-logo--visible" : ""
+            }`}
           >
             <Image
               src="/assets/images/logo/nsblogo.webp"
@@ -459,16 +616,26 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="nsb-desktop-nav" aria-label="Main navigation">
+
+          <nav
+            className="nsb-desktop-nav"
+            aria-label="Main navigation"
+          >
             <ul className="nsb-menu">
               {NAV_ITEMS.map((item) => (
-                <DropdownItem key={item.label} item={item} level={0} />
+                <DropdownItem
+                  key={item.label}
+                  item={item}
+                  level={0}
+                />
               ))}
             </ul>
           </nav>
 
+          {/* Mobile Logo */}
+
           <div className="mobile-logo-div">
-            <Link href="/" className={`mobile-logo`}>
+            <Link href="/" className="mobile-logo">
               <Image
                 src="/assets/images/logo/nsblogo.webp"
                 width={130}
@@ -478,39 +645,52 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* CTA + Hamburger */}
+          {/* Hamburger */}
+
           <div className="nsb-navbar-actions">
-            {/* Mobile hamburger */}
             <button
-              className={`nsb-hamburger${mobileOpen ? " nsb-hamburger--open" : ""}`}
-              onClick={() => setMobileOpen(!mobileOpen)}
+              type="button"
+              className={`nsb-hamburger${
+                mobileOpen ? " nsb-hamburger--open" : ""
+              }`}
+              onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle mobile menu"
               aria-expanded={mobileOpen}
             >
-              {/* <span />
-              <span />
-              <span /> */}
-              <i className="fa-solid fa-bars"></i>
+              <i className={`fa-solid ${mobileOpen ? 'fa-close' : 'fa-bars'}`}></i>
             </button>
           </div>
+
         </div>
 
-        {/* ── Mobile Menu Drawer ──────────────────────────── */}
+        {/* ── Main Mobile Navigation Drawer ─────────────── */}
+
         <div
-          className={`nsb-mobile-drawer${mobileOpen ? " nsb-mobile-drawer--open" : ""}`}
+          className={`nsb-mobile-drawer${
+            mobileOpen ? " nsb-mobile-drawer--open" : ""
+          }`}
           aria-hidden={!mobileOpen}
         >
           <div className="nsb-mobile-drawer-inner">
-            <ul className="nsb-mob-menu mt-3">
+
+            {/* Only Main Navigation Items */}
+
+            <ul className="nsb-mob-menu">
               {NAV_ITEMS.map((item) => (
-                <MobileItem key={item.label} item={item} depth={0} />
+                <MobileItem
+                  key={item.label}
+                  item={item}
+                  depth={0}
+                />
               ))}
             </ul>
+
           </div>
         </div>
       </header>
 
-      {/* Overlay for mobile drawer */}
+      {/* ── Mobile Drawer Overlay ───────────────────────── */}
+
       {mobileOpen && (
         <div
           className="nsb-mobile-overlay"
@@ -519,7 +699,12 @@ export default function Navbar() {
         />
       )}
 
-      <Offcanvas open={offcanvasOpen} onClose={() => setOffcanvasOpen(false)} />
+      {/* ── Offcanvas ───────────────────────────────────── */}
+
+      <Offcanvas
+        open={offcanvasOpen}
+        onClose={() => setOffcanvasOpen(false)}
+      />
     </>
   );
 }
