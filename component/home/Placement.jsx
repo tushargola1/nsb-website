@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -7,24 +8,29 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./css/HeroBanner.css";
+
 import { Placement as PlacementData } from "../../data/Placement";
 import Image from "next/image";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import { useState } from "react";
-export default function Placement() {
+
+export default function Placement({ images }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
+  // Use prop images if provided, otherwise use default PlacementData
+  const placementImages =
+    images && images.length > 0 ? images : PlacementData;
+
   return (
-    <section className="hero-banner ">
+    <section className="hero-banner">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={0}
-        loop
+        loop={placementImages.length > 1}
         speed={1000}
         navigation
-        // pagination={{ clickable: true }}
         autoplay={{
           delay: 6000,
           disableOnInteraction: false,
@@ -32,19 +38,15 @@ export default function Placement() {
         breakpoints={{
           0: {
             slidesPerView: 1,
-            // spaceBetween: 10,
           },
           576: {
             slidesPerView: 1,
-            // spaceBetween: 10,
           },
           768: {
             slidesPerView: 1,
-            // spaceBetween: 10,
           },
           992: {
             slidesPerView: 1,
-            // spaceBetween: 15,
           },
           1200: {
             slidesPerView: 2,
@@ -53,58 +55,34 @@ export default function Placement() {
         }}
         className="heroSwiperd"
       >
-        {PlacementData.map((item, index) => (
+        {placementImages.map((item, i) => (
           <SwiperSlide
-            key={index}
+            key={i}
             onClick={() => {
-              setIndex(index);
+              setIndex(i);
               setOpen(true);
             }}
             style={{ cursor: "pointer" }}
           >
-            <div
-              className="video-slidej placement-banners "
-           
-            >
+            <div className="video-slidej placement-banners">
               <Image
-                src={item.image}
+                src={typeof item === "string" ? item : item.image}
                 alt="Placement"
                 fill
-                sizes="0vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 style={{ objectFit: "contain" }}
               />
-              {/* <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="banner-video"
-              >
-                <source src={video} type="video/mp4" />
-              </video> */}
-
-              {/* <div className="overlay"></div>
-
-              <div className="content">
-                <h1>National School of Business</h1>
-                <p>Empowering Future Business Leaders</p>
-
-                <button className="hero-btn">
-                  Explore Programs
-                </button>
-              </div> */}
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
+
       <Lightbox
         open={open}
         close={() => setOpen(false)}
         index={index}
-        slides={PlacementData.map((item) => ({
-          src: item.image,
-          //   title: item.title,
-          //   description: item.description,
+        slides={placementImages.map((item) => ({
+          src: typeof item === "string" ? item : item.image,
         }))}
       />
     </section>

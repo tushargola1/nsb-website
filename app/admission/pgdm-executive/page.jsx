@@ -69,11 +69,106 @@ const page = () => {
   return (
     <div>
       <Breadcrump currentPage="PGDM (Executive)" parentPage={"Admission"} />
-           <section className="rs-scholarships-area rs-scholarships-three mt-40 ">
+          
+      <section className="rs-scholarships-area rs-scholarships-three pt-50">
         <div className="container">
-          <div className="row align-items-center justify-content-center">
+           <h3 className="section-title text has-theme-blue mb-30">
+                Admission Procedure PGDM (Executive)
+              </h3>
+          <div className="row g-4 align-items-center justify-content-center bg-whitesmoke ">
             <div className="col-xl-6">
-              <div className="rs-scholarships-wrapper bg-whitesmoke ">
+             
+              <div className="rs-scholarships-wrapper bg-whitesmoke">
+                <div className="rs-scholarships-item-wrapper">
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">1. How to Apply</h6>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list">
+                        The Application form is available at the link here and
+                        the duly filled application must be submitted online.
+                        NSB does not accept admission - applications offline.
+                        Applicant should complete the online registration &
+                        application form; submit the same along with the
+                        application fee and relevant taxes only (non-refundable)
+                        using payment gateway. Applicants will receive a
+                        confirmation email after successful submission.
+                      </div>
+                    </div>
+                  </div>
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">
+                      2. Eligibility Criteria
+                    </h6>
+                    <p className="rs-scholarships-description mb-3">
+                      Applications are invited from company-sponsored and
+                      self-sponsored candidates.
+                    </p>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list">
+                        Candidates must have scored 50% marks or equivalent CGPA
+                        in both X and XII classes.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Candidates must hold a bachelor’s degree, with at least
+                        50% marks or equivalent CGPA from a recognized
+                        university (Candidates belonging to Scheduled Caste
+                        (SC)/Scheduled tribe (ST)/Differently Abled Persons
+                        (DAP) must have secured 45%).
+                      </div>
+                      <div className="rs-scholarships-list">
+                        The bachelor’s degree or equivalent qualification
+                        obtained by the candidate must be based on a minimum of
+                        three years of education after completing higher
+                        secondary schooling (10+2) or equivalent.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Working professionals should have a minimum 3 years work
+                        experience.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Self-sponsored candidates must have a valid CAT / XAT /
+                        GMAT/ Other Management Entrance Exam Score
+                      </div>
+                    </div>
+                  </div>
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">
+                      3. Selection Process
+                    </h6>
+
+                    <p className="rs-scholarships-description mb-0 ">
+                      <a
+                        href="/assets/flyer/executive.pdf"
+                        target="_blank"
+                        className="fw-bold text-danger"
+                      >
+                        {" "}
+                        Click here
+                      </a>{" "}
+                      to view the PGDM (Executive) FLyer.
+                    </p>
+                  </div>
+
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">Note:</h6>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list">
+                        Applicants are advised to check their registered emails
+                        regularly and visit the NSB website for updates on
+                        admission-related activities.
+                      </div>
+
+                      <div className="rs-scholarships-list">
+                        Selection will be based on merit from the pool of
+                        applicants.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+              <div className="col-xl-6">
+              <div className="rs-scholarships-wrapper bg-white ">
                 <div className="rs-scholarships-item-wrapper ">
                   <div className="rs-scholarships-item ">
                     <h4 className="section-title text has-theme-blue mb-10">
@@ -191,105 +286,6 @@ const page = () => {
                         </button>
                       </div>
                     </form>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="rs-scholarships-area rs-scholarships-three pt-50">
-        <div className="container">
-          <div className="row ">
-            <div className="col-xl-12">
-              <h3 className="section-title text has-theme-blue mb-30">
-                Admission Procedure PGDM (Executive)
-              </h3>
-              <div className="rs-scholarships-wrapper bg-whitesmoke">
-                <div className="rs-scholarships-item-wrapper">
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">1. How to Apply</h6>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list">
-                        The Application form is available at the link here and
-                        the duly filled application must be submitted online.
-                        NSB does not accept admission - applications offline.
-                        Applicant should complete the online registration &
-                        application form; submit the same along with the
-                        application fee and relevant taxes only (non-refundable)
-                        using payment gateway. Applicants will receive a
-                        confirmation email after successful submission.
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">
-                      2. Eligibility Criteria
-                    </h6>
-                    <p className="rs-scholarships-description mb-3">
-                      Applications are invited from company-sponsored and
-                      self-sponsored candidates.
-                    </p>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list">
-                        Candidates must have scored 50% marks or equivalent CGPA
-                        in both X and XII classes.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Candidates must hold a bachelor’s degree, with at least
-                        50% marks or equivalent CGPA from a recognized
-                        university (Candidates belonging to Scheduled Caste
-                        (SC)/Scheduled tribe (ST)/Differently Abled Persons
-                        (DAP) must have secured 45%).
-                      </div>
-                      <div className="rs-scholarships-list">
-                        The bachelor’s degree or equivalent qualification
-                        obtained by the candidate must be based on a minimum of
-                        three years of education after completing higher
-                        secondary schooling (10+2) or equivalent.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Working professionals should have a minimum 3 years work
-                        experience.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Self-sponsored candidates must have a valid CAT / XAT /
-                        GMAT/ Other Management Entrance Exam Score
-                      </div>
-                    </div>
-                  </div>
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">
-                      3. Selection Process
-                    </h6>
-
-                    <p className="rs-scholarships-description mb-0 ">
-                      <a
-                        href="/assets/flyer/executive.pdf"
-                        target="_blank"
-                        className="fw-bold text-danger"
-                      >
-                        {" "}
-                        Click here
-                      </a>{" "}
-                      to view the PGDM (Executive) FLyer.
-                    </p>
-                  </div>
-
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">Note:</h6>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list">
-                        Applicants are advised to check their registered emails
-                        regularly and visit the NSB website for updates on
-                        admission-related activities.
-                      </div>
-
-                      <div className="rs-scholarships-list">
-                        Selection will be based on merit from the pool of
-                        applicants.
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>

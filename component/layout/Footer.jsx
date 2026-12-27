@@ -386,7 +386,7 @@ export default function Footer() {
                   <div className="rs-footer-copyright-item">
                     <div className="rs-footer-copyright">
                       <p className="underline">
-                        © <span id="year">2026</span>NTPC School of Business
+                        © <span id="year">2026</span> NTPC School of Business
                         (NSB). All Rights Reserved.
                       </p>
                     </div>

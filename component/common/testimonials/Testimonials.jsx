@@ -17,14 +17,25 @@ import styles from "./recruiters.module.css";
 export default function Testimonials({ isShow }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const testimonials = Array.from({ length: 14 }, (_, index) => {
-    let id = index + 102;
-    let extension = "webp";
+  const testimonials = [
+  // PNG images: 116 to 130
+  ...Array.from({ length: 15 }, (_, index) => {
+    const id = index + 116;
     return {
       id,
-      img: `/assets/images/testimonials/${id}.${extension}`,
+      img: `/assets/images/testimonials/${id}.png`,
     };
-  });
+  }),
+
+  // WEBP images: 102 to 115
+  ...Array.from({ length: 14 }, (_, index) => {
+    const id = index + 102;
+    return {
+      id,
+      img: `/assets/images/testimonials/${id}.webp`,
+    };
+  }),
+];
   return (
     <section
       className="hero-banner section-space pt-0"

@@ -22,12 +22,12 @@ const page = () => {
   const [formMessage, setFormMessage] = useState({ type: "", text: "" });
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const GuestLectureGallery = Array.from({ length: 3 }, (_, index) => {
+  const GuestLectureGallery = Array.from({ length: 4 }, (_, index) => {
     const id = index + 3;
 
     return {
       id,
-      img: `/assets/images/admission/${id}.JPG`,
+      img: `/assets/images/admission/${id}.jpeg`,
     };
   });
 
@@ -86,11 +86,108 @@ const page = () => {
         currentPage="PGDM Energy Management"
         parentPage={"Admission"}
       />
-      <section className="rs-scholarships-area rs-scholarships-three mt-40 ">
+      <section className="rs-scholarships-area rs-scholarships-three pt-50">
         <div className="container">
-          <div className="row align-items-center justify-content-center">
+          <h3 className="section-title text has-theme-blue mb-30">
+            Admissions in PGDM Energy Management
+          </h3>
+          <div className="row g-4 align-items-center justify-content-center bg-whitesmoke">
             <div className="col-xl-6">
-              <div className="rs-scholarships-wrapper bg-whitesmoke ">
+              <div className="rs-scholarships-wrapper bg-transparent h-100">
+                <div className="rs-scholarships-item-wrapper">
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">1. How to Apply</h6>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list fw-bold">
+                        The application form is available at the{" "}
+                        <a
+                          href="https://nsb.nurecampus.com/NURE/OnlineApplicationRegistrationAndLogin.action"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-decoration-underline text-danger"
+                        >
+                          link here
+                        </a>{" "}
+                        and must be submitted online. NSB does not accept
+                        admission applications offline.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Applicant should complete the online registration &
+                        application form; submit the same along with the
+                        application fee and applicable taxes only
+                        (non-refundable) using payment gateway.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        After submission of application form successfully,
+                        applicant will receive confirmation email.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">
+                      2. Eligibility Criteria
+                    </h6>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list">
+                        The candidates must have a minimum 3 years Bachelor’s
+                        degree, like BBA/B.E./B.Tech/B.Sc/B.Com/CA/ICWA etc., or
+                        any other equivalent degree, with at least 50% marks or
+                        CGPA. In case, of candidates belonging to Scheduled
+                        Caste (SC)/Scheduled Tribes (ST) or Differently Abled
+                        Person (DAP) category, this is relaxed to 45% from a
+                        recognized board or university.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Candidates appearing for final year bachelor’s
+                        degree/equivalent qualification examination and those
+                        who have completed the degree requirements and are
+                        awaiting results can also apply. (This is subject to
+                        fulfillment of above criteria as of 30th June 2027).
+                      </div>
+                      <div className="rs-scholarships-list">
+                        All candidates must also have a valid CAT / XAT / GMAT/
+                        Other Management Entrance Exam Score.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">
+                      3. Selection Process
+                    </h6>
+                    <p className="rs-scholarships-description mb-0">
+                      <a
+                        href="/assets/images/admission/1.jpeg"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fw-bold text-danger"
+                      >
+                        Click here
+                      </a>{" "}
+                      to view the PGDM Energy Management Flyer.
+                    </p>
+                  </div>
+
+                  <div className="rs-scholarships-item">
+                    <h6 className="rs-scholarships-title">Note:</h6>
+                    <div className="rs-scholarships-list-wrapper">
+                      <div className="rs-scholarships-list">
+                        Applicants are advised to check their registered emails
+                        regularly and visit the NSB website for updates on
+                        admission-related activities.
+                      </div>
+                      <div className="rs-scholarships-list">
+                        Selection will be based on merit from pool of
+                        applicants.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-xl-6">
+              <div className="rs-scholarships-wrapper bg-white ">
                 <div className="rs-scholarships-item-wrapper ">
                   <div className="rs-scholarships-item ">
                     <h4 className="section-title text has-theme-blue mb-10">
@@ -215,161 +312,13 @@ const page = () => {
           </div>
         </div>
       </section>
-      <section className="rs-scholarships-area rs-scholarships-three pt-50">
-        <div className="container">
-          <h3 className="section-title text has-theme-blue mb-30">
-            Admissions in PGDM Energy Management
-          </h3>
-          <div className="row g-4 align-items-center justify-content-center bg-whitesmoke">
-            <div className="col-xl-12">
-              <div className="rs-scholarships-wrapper bg-transparent h-100">
-                <div className="rs-scholarships-item-wrapper">
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">1. How to Apply</h6>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list fw-bold">
-                        The application form is available at the{" "}
-                        <a
-                          href="https://nsb.nurecampus.com/NURE/OnlineApplicationRegistrationAndLogin.action"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-decoration-underline text-danger"
-                        >
-                          link here
-                        </a>{" "}
-                        and must be submitted online. NSB does not accept
-                        admission applications offline.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Applicant should complete the online registration &
-                        application form; submit the same along with the
-                        application fee and applicable taxes only
-                        (non-refundable) using payment gateway.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        After submission of application form successfully,
-                        applicant will receive confirmation email.
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">
-                      2. Eligibility Criteria
-                    </h6>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list">
-                        The candidates must have a minimum 3 years Bachelor’s
-                        degree, like BBA/B.E./B.Tech/B.Sc/B.Com/CA/ICWA etc., or
-                        any other equivalent degree, with at least 50% marks or
-                        CGPA. In case, of candidates belonging to Scheduled
-                        Caste (SC)/Scheduled Tribes (ST) or Differently Abled
-                        Person (DAP) category, this is relaxed to 45% from a
-                        recognized board or university.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Candidates appearing for final year bachelor’s
-                        degree/equivalent qualification examination and those
-                        who have completed the degree requirements and are
-                        awaiting results can also apply. (This is subject to
-                        fulfillment of above criteria as of 30th June 2027).
-                      </div>
-                      <div className="rs-scholarships-list">
-                        All candidates must also have a valid CAT / XAT / GMAT/
-                        Other Management Entrance Exam Score.
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">
-                      3. Selection Process
-                    </h6>
-                    <p className="rs-scholarships-description mb-0">
-                      <a
-                        href="/assets/images/admission/1.jpeg"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="fw-bold text-danger"
-                      >
-                        Click here
-                      </a>{" "}
-                      to view the PGDM Energy Management Flyer.
-                    </p>
-                  </div>
-
-                  <div className="rs-scholarships-item">
-                    <h6 className="rs-scholarships-title">Note:</h6>
-                    <div className="rs-scholarships-list-wrapper">
-                      <div className="rs-scholarships-list">
-                        Applicants are advised to check their registered emails
-                        regularly and visit the NSB website for updates on
-                        admission-related activities.
-                      </div>
-                      <div className="rs-scholarships-list">
-                        Selection will be based on merit from pool of
-                        applicants.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
       <div className="container py-5">
         <div className="row g-4 align-items-center justify-content-center">
-          {GuestLectureGallery.map((item, i) => (
-            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
-              <div
-                className="border rounded shadow-sm p-2 h-100"
-                style={{
-                  cursor: "pointer",
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.03))",
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  borderRadius: "12px",
-                }}
-                onClick={() => {
-                  setIndex(i);
-                  setOpen(true);
-                }}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "100%",
-                    height: "300px",
-                  }}
-                >
-                  <Image
-                    src={item.img}
-                    alt={`Guest Lecture ${item.id}`}
-                    fill
-                    className="rounded"
-                    style={{
-                      objectFit: "contain",
-                    }}
-                    sizes="(max-width:768px) 100vw, (max-width:992px) 50vw, 33vw"
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
+          <div>
+            <Placement images={GuestLectureGallery.map((item) => item.img)} />
+          </div>
         </div>
       </div>
-
-      <Lightbox
-        open={open}
-        close={() => setOpen(false)}
-        index={index}
-        slides={GuestLectureGallery.map((item) => ({
-          src: item.img,
-        }))}
-      />
 
       <div className="rs-deadline-area rs-deadline-one bg-primary pt-30 pb-40">
         <div className="container">
@@ -517,7 +466,7 @@ const page = () => {
             <Placement />
           </div>
           <div className="container mb-50">
-                  <Recruiters />
+            <Recruiters />
           </div>
           <div className="pb-2">
             <Testimonials isShow={true} />
