@@ -96,7 +96,7 @@ const NAV_ITEMS = [
   },
   {
     label: "Admissions",
-    href: "/admission",
+    href: "",
     children: [
       {
         label: "PGDM Energy Management",
